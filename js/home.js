@@ -1,4 +1,4 @@
-/* js/home.js - Typing animations and homepage telemetry count-up */
+/* js/home.js - Homepage role typing animation */
 
 (function () {
   window.addEventListener('DOMContentLoaded', () => {
@@ -8,7 +8,7 @@
       "Product Engineer Aspirant",
       "Campus Ambassador",
       "Problem Solver",
-      "Founder of AMUX"
+      "Product Engineering Contributor"
     ];
     
     let currentRoleIndex = 0;
@@ -42,13 +42,6 @@
       
       setTimeout(typeRole, typingSpeed);
     }
-    // NOTE: Achievements carousel implementation was moved inline into index.html.
-    // The previous logic here conflicted with the inline carousel (two systems acting on the same DOM).
-    // Keeping this file focused on typing animation only.
-    document.addEventListener("DOMContentLoaded", () => {
-      // no-op
-    });
-
     // Start typing loop
     setTimeout(typeRole, 1000);
   });

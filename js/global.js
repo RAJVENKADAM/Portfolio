@@ -1,18 +1,23 @@
-/* js/global.js - Global premium visual features and keyboard easter eggs */
+/* Shared page effects and utilities. */
 
 (function () {
   window.addEventListener('DOMContentLoaded', () => {
-    // 1. Loader screen removal
+    // Load the shared typefaces once per page.
+    if (!document.getElementById('smooth-fonts')) {
+      const fonts = document.createElement('link');
+      fonts.id = 'smooth-fonts';
+      fonts.rel = 'stylesheet';
+      fonts.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap';
+      document.head.appendChild(fonts);
+    }
     const loader = document.getElementById('loading-screen');
     if (loader) {
-      // Fade out smoothly
       setTimeout(() => {
         loader.style.opacity = '0';
         loader.style.visibility = 'hidden';
       }, 350);
     }
 
-    // 2. Cursor follow glow tracking
     const mouseGlow = document.createElement('div');
     mouseGlow.className = 'mouse-glow';
     document.body.appendChild(mouseGlow);
@@ -22,7 +27,6 @@
       mouseGlow.style.top = `${e.clientY}px`;
     });
 
-    // 3. Scroll Progress bar
     const progressBar = document.createElement('div');
     progressBar.className = 'scroll-progress-bar';
     document.body.appendChild(progressBar);
@@ -34,13 +38,12 @@
       progressBar.style.width = `${scrolled}%`;
     });
 
-    // 4. Section Scroll Reveals (IntersectionObserver)
     const revealElements = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          observer.unobserve(entry.target); // Reveal only once
+          observer.unobserve(entry.target);
         }
       });
     }, {
@@ -50,7 +53,6 @@
 
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // 5. Quote / Fact Generator in footer
     const quoteBox = document.getElementById('footer-quote-box');
     const quoteList = [
       "Technology is best when it brings people together. — Matt Mullenweg",
@@ -64,106 +66,8 @@
       const randomQuote = quoteList[Math.floor(Math.random() * quoteList.length)];
       quoteBox.textContent = randomQuote;
     }
-
-    // Style elements injected
-    const style = document.createElement('style');
-    style.textContent = `
-      #close-dev-panel {
-        font-family: inherit;
-        font-size: 0.9rem;
-      }
-    `;
-    document.head.appendChild(style);
-
-    const logBox = document.getElementById('dev-logs');
-    const devInput = document.getElementById('dev-input');
-    const closeBtn = document.getElementById('close-dev-panel');
-
-    function logDev(text, type = 'info') {
-      const logLine = document.createElement('div');
-      logLine.style.color = type === 'error' ? '#FF5555' : type === 'success' ? '#55FF55' : '#00FF00';
-      logLine.textContent = `> ${text}`;
-      logBox.appendChild(logLine);
-      logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    window.addEventListener('keydown', (e) => {
-      // Ctrl + Shift + D
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
-        e.preventDefault();
-        devPanel.classList.toggle('active');
-        if (devPanel.classList.contains('active')) {
-          devInput.focus();
-          logDev("Developer mode activated. Welcome Rajvenkadam's guest.", "success");
-        }
-      }
-    });
-
-    closeBtn.addEventListener('click', () => {
-      devPanel.classList.remove('active');
-    });
-
-    devInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const cmd = devInput.value.toLowerCase().trim();
-        devInput.value = '';
-        logDev(cmd);
-
-        if (cmd === 'help') {
-          logDev("Available commands:");
-          logDev("  help         Show command logs");
-          logDev("  clear        Clear screen logs");
-          logDev("  theme [dark/light] Change theme attributes");
-          logDev("  facts        Generate a random technology fact");
-          logDev("  visits       Show session visitor profile info");
-        } else if (cmd === 'clear') {
-          logBox.innerHTML = '';
-        } else if (cmd === 'theme dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          localStorage.setItem('rajvenkadam-portfolio-theme', 'dark');
-          logDev("Theme set to Dark", "success");
-        } else if (cmd === 'theme light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          localStorage.setItem('rajvenkadam-portfolio-theme', 'light');
-          logDev("Theme set to Light", "success");
-        } else if (cmd === 'facts') {
-          const techFacts = [
-            "The first computer bug was a real moth trapped in a Harvard Mark II relay in 1947.",
-            "JavaScript was written by Brendan Eich in just 10 days in May 1995.",
-            "Git was created by Linus Torvalds in 2005 to manage Linux kernel code.",
-            "Over 90% of the world's currency exists only on computer servers."
-          ];
-          const randomFact = techFacts[Math.floor(Math.random() * techFacts.length)];
-          logDev(randomFact, "success");
-        } else if (cmd === 'visits') {
-          const raw = localStorage.getItem('rajvenkadam-visitor-stats');
-          if (raw) {
-            logDev(`Storage record: ${raw}`, "success");
-          } else {
-            logDev("No visitor record found in localStorage", "error");
-          }
-        } else {
-          logDev(`Command not recognized: '${cmd}'. Type 'help'.`, "error");
-        }
-      }
-    });
-
-    // 7. Dynamic Local Time clock in header or footers
-    const timeBox = document.getElementById('header-local-time');
-    if (timeBox) {
-      setInterval(() => {
-        const local = new Date();
-        timeBox.textContent = local.toLocaleTimeString('en-US', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        });
-      }, 1000);
-    }
   });
 
-  // Helper Confetti animation wrapper (uses SVG or canvas constructs)
   window.triggerConfetti = function () {
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;pointer-events:none;';
@@ -173,7 +77,7 @@
     canvas.height = window.innerHeight;
 
     const pieces = [];
-    const colors = ['#0A66C2', '#378FE9', '#00A0DC', '#FFC009', '#FF5555'];
+    const colors = ['#ffffff', '#cccccc', '#999999', '#666666', '#333333'];
 
     for (let i = 0; i < 100; i++) {
       pieces.push({

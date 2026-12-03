@@ -1,107 +1,166 @@
-/* js/about.js - Dynamic chronological milestones timeline parsing */
+/* js/about.js - Professional Development Timeline */
 
 (function () {
-  window.addEventListener('DOMContentLoaded', () => {
-    const timelineContainer = document.getElementById('history-timeline-container');
-    if (!timelineContainer) return;
-const fallbackMilestones = [
-{
-year: "2024",
-title: "Completed Higher Secondary Education",
-description:
-"Successfully completed my school education and developed a strong interest in technology, engineering, innovation, and problem solving."
-},
-{
-year: "2024",
-title: "Started B.Tech Information Technology",
-description:
-"Joined Knowledge Institute of Technology and began my engineering journey with a focus on learning technical fundamentals and exploring various domains of technology."
-},
-{
-year: "Semester 1 (2024-2025)",
-title: "Leadership, Writing & Academic Foundation",
-description:
-"During my first semester, I was selected as a Department Executive Board Member. I also published my first book, 'Agnikanavugal', inspired by Dr. A.P.J. Abdul Kalam's vision and life journey. Alongside these activities, I successfully completed the semester with a CGPA above 8.0 while strengthening my engineering fundamentals."
-},
-{
-year: "Semester 2 (2025)",
-title: "Idea Lab Ambassador & Engineering Clinic",
-description:
-"Started my second semester by becoming the official Idea Lab Ambassador representing my department. After receiving specialized training, I guided fellow students in developing their own PCB Circuit as part of the Engineering Clinic initiative. This experience strengthened my mentoring, communication, and collaborative problem-solving abilities. I completed the semester with a maintained CGPA above 8.0."
-},
-{
-year: "Semester 2 (2025)",
-title: "Technical Support Engineer Intern",
-description:
-"Leveraging my experience in technology and digital platforms, I joined Thulir Home Care Products as a Technical Support Engineer Intern. I contributed to the company's digital transformation initiatives and helped modernize operational processes through technology-driven solutions."
-},
-{
-year: "Semester 3 (2025)",
-title: "IoT Mentorship & Product Thinking",
-description:
-"Continuing as an Idea Lab Ambassador, I received advanced training in IoT and helped students learn the fundamentals of hardware and connected systems. During this period, I worked closely with student teams facing technical challenges and supported them throughout their development journey. Our collective goal was to ensure that every team could achieve a working prototype, creating a stronger culture of practical engineering within the department."
-},
-{
-year: "Semester 3 (2025)",
-title: "Discovering Product Development",
-description:
-"This semester became a major turning point in my journey. While exploring different technologies and building small projects, I discovered a strong interest in product development. I became increasingly curious about how real-world products are designed, built, improved, and scaled. I completed the semester with a maintained CGPA above 8.0."
-},
-{
-year: "Semester 4 (2026)",
-title: "AI-Assisted Development & Product Validation",
-description:
-"Entering my fourth semester, I gained confidence in building software products. I learned how to effectively use AI as a productivity tool while still relying on strong engineering fundamentals. Rather than using AI blindly, I focused on understanding systems, validating ideas, conducting case studies, analyzing user problems, and evaluating product feasibility before development."
-},
-{
-year: "Semester 4 (2026)",
-title: "Building Real Projects & Starting AMUX",
-description:
-"With a stronger understanding of product development, I designed and developed multiple projects across web development, AI, and software engineering domains. During this phase, I also started AMUX as a technology-learning initiative to share practical engineering knowledge, industry exposure, and peer-to-peer learning experiences with fellow students. Currently awaiting semester results."
-},
-{
-year: "Semester 5 (2026 - Present)",
-title: "Product Engineer Preparation",
-description:
-"Beginning my fifth semester, I realized that knowing tools and AI alone is not enough to build enterprise-grade products. My primary focus has shifted toward becoming a strong problem solver and software engineer. I am actively mastering Java, Data Structures & Algorithms, System Design, Databases, Operating Systems, Computer Networks, Frontend Development, Backend Engineering, and software architecture to prepare for product-based engineering roles."
-}
-];
+  window.addEventListener("DOMContentLoaded", () => {
+    const timelineContainer = document.getElementById(
+      "history-timeline-container",
+    );
 
-    document.querySelectorAll('.glass-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
+    if (!timelineContainer) return;
+
+    const roadmap = document.getElementById("journey-roadmap");
+    const roadmapRail = roadmap
+      ? roadmap.querySelector(".journey-roadmap-rail")
+      : null;
+
+    const milestones = [
+      {
+        year: "2024",
+        title: "Completed Higher Secondary Education",
+        description:
+          "Completed higher secondary education and developed an interest in technology, engineering, problem-solving, and software development.",
+      },
+      {
+        year: "2024",
+        title: "Started B.Tech in Information Technology",
+        description:
+          "Joined Knowledge Institute of Technology, Salem, to pursue a B.Tech in Information Technology, beginning formal studies in computing, programming, and engineering fundamentals.",
+      },
+      {
+        year: "Semester 1 (2024–2025)",
+        title: "Academic Foundation & Book Publication",
+        description:
+          "Published my first book, Agnikanavugal, inspired by the life and vision of Dr. A.P.J. Abdul Kalam, while developing a foundation in Information Technology and engineering studies.",
+      },
+      {
+        year: "Semester 2 (2025)",
+        title: "Idea Lab Ambassador & Engineering Clinic",
+        description:
+          "Selected as the Idea Lab Ambassador representing my department. Following specialised training, supported fellow students in developing PCB circuits through the Engineering Clinic initiative. This experience strengthened my technical communication, mentoring, and collaborative problem-solving skills.",
+      },
+      {
+        year: "Semester 2 (2025)",
+        title: "Technical Support Engineer Intern",
+        description:
+          "Joined Thulir Home Care Products as a Technical Support Engineer Intern. Contributed to technology-related operational activities and supported digital process improvements.",
+      },
+      {
+        year: "Semester 3 (2025)",
+        title: "IoT Mentorship & Practical Engineering",
+        description:
+          "Continued as an Idea Lab Ambassador, completing additional training in Internet of Things concepts. Supported student teams with hardware fundamentals, connected systems, and prototype development, gaining experience in technical guidance and collaborative execution.",
+      },
+      {
+        year: "Semester 3 (2025)",
+        title: "Exploring Software & Product Development",
+        description:
+          "Developed an interest in software product engineering through independent learning and project exploration. Focused on understanding how software products are designed, implemented, tested, and improved to address practical requirements.",
+      },
+      {
+        year: "Semester 4 (2026)",
+        title: "Engineering Practices & Product Validation",
+        description:
+          "Expanded my software development experience by applying AI-assisted tools alongside independent technical problem-solving. Focused on requirement analysis, technical research, system understanding, and evaluating product feasibility before implementation.",
+      },
+      {
+        year: "Semester 4 (2026)",
+        title: "Project Development & AMUX",
+        description:
+          "Worked on software projects across application development and engineering domains. Also began contributing to AMUX, a product-focused technology initiative, with an emphasis on building practical software products and applying structured product engineering practices.",
+      },
+      {
+        year: "Semester 5 (2026 – Present)",
+        title: "Strengthening Software Engineering Foundations",
+        description:
+          "Shifted greater focus towards software engineering fundamentals and preparation for product-based engineering roles. Currently strengthening Java, Data Structures and Algorithms, object-oriented programming, databases, system design, backend development, and software architecture.",
+      },
+    ];
+
+    // Retain the existing glass-card pointer interaction.
+    document.querySelectorAll(".glass-card").forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+
+        card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+
+        card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
       });
     });
-    function renderTimeline(data) {
-      timelineContainer.innerHTML = '';
-      data.forEach((m, idx) => {
-        const item = document.createElement('div');
-        item.className = 'journey-roadmap-item';
-        item.style.setProperty('--item-index', idx);
 
-        item.innerHTML = `
-          <div class="journey-roadmap-dot" aria-hidden="true"></div>
-          <div class="glass-card journey-roadmap-card">
-            <div class="journey-roadmap-year">${m.year}</div>
-            <div class="journey-roadmap-title">${m.title}</div>
-            <div class="journey-roadmap-desc">${m.description}</div>
-          </div>
-        `;
-        timelineContainer.appendChild(item);
-      });
-      
-      // Trigger scroll reveals on dynamically added items
-      window.dispatchEvent(new Event('scroll'));
+    function updateRoadmapRail() {
+      if (!roadmap || !roadmapRail) return;
+
+      const dots = timelineContainer.querySelectorAll(
+        ".journey-roadmap-item .journey-roadmap-dot",
+      );
+      if (dots.length === 0) return;
+
+      const roadmapTop = roadmap.getBoundingClientRect().top;
+      const firstDot = dots[0].getBoundingClientRect();
+      const lastDot = dots[dots.length - 1].getBoundingClientRect();
+      const start = firstDot.top + firstDot.height / 2 - roadmapTop;
+      const end = lastDot.top + lastDot.height / 2 - roadmapTop;
+
+      roadmapRail.style.top = `${start}px`;
+      roadmapRail.style.bottom = "auto";
+      roadmapRail.style.height = `${Math.max(0, end - start)}px`;
     }
-// Add this at the very end of your milestone loading logic in js/about.js
-if (typeof lucide !== 'undefined') {
-  lucide.createIcons();
-}
-   // Use local milestones only
-renderTimeline(fallbackMilestones);
+
+    function renderTimeline(data) {
+      const fragment = document.createDocumentFragment();
+
+      data.forEach((milestone, index) => {
+        const item = document.createElement("div");
+        item.className = "journey-roadmap-item";
+        item.style.setProperty("--item-index", index);
+
+        if (index === 0) {
+          const startDot = document.createElement("div");
+          startDot.className = "journey-roadmap-dot journey-roadmap-start-dot";
+          startDot.setAttribute("aria-hidden", "true");
+          item.appendChild(startDot);
+        }
+
+        const dot = document.createElement("div");
+        dot.className = "journey-roadmap-dot";
+        dot.setAttribute("aria-hidden", "true");
+
+        const card = document.createElement("div");
+        card.className = "glass-card journey-roadmap-card";
+
+        const year = document.createElement("div");
+        year.className = "journey-roadmap-year";
+        year.textContent = milestone.year;
+
+        const title = document.createElement("div");
+        title.className = "journey-roadmap-title";
+        title.textContent = milestone.title;
+
+        const description = document.createElement("div");
+        description.className = "journey-roadmap-desc";
+        description.textContent = milestone.description;
+
+        card.append(year, title, description);
+        item.append(dot, card);
+        fragment.appendChild(item);
+      });
+
+      timelineContainer.replaceChildren(fragment);
+      requestAnimationFrame(updateRoadmapRail);
+
+      // Refresh existing scroll-reveal behaviour for the new elements.
+      window.dispatchEvent(new Event("scroll"));
+    }
+
+    renderTimeline(milestones);
+
+    window.addEventListener("resize", updateRoadmapRail);
+    if ("ResizeObserver" in window) {
+      const roadmapObserver = new ResizeObserver(updateRoadmapRail);
+      roadmapObserver.observe(timelineContainer);
+    }
+    window.addEventListener("load", updateRoadmapRail, { once: true });
+
+    if (window.lucide) window.lucide.createIcons();
   });
 })();

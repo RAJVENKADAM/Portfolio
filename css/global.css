@@ -2,28 +2,29 @@
    DESIGN TOKENS & SYSTEM ROOT
    ========================================== */
 :root[data-theme="light"] {
-  --bg-primary: #f8fafc;
+  --bg-primary: #fafafa;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --color-brand: #0284c7;       /* Product Engineering Sky Blue */
-  --color-brand-glow: rgba(2, 132, 199, 0.15);
-  --color-border: #e2e8f0;
-  --card-shadow: 0 4px 20px -2px rgba(2, 6, 15, 0.05), 0 2px 8px -1px rgba(9, 16, 31, 0.178);
+  --bg-tertiary: #ececec;
+  --text-primary: #000000;
+  --text-secondary: #444444;
+  --text-muted: #999999;
+  --color-brand: #000000; /* Monochrome Black */
+  --color-brand-glow: rgba(0, 0, 0, 0.12);
+  --color-border: #d4d4d4;
+  --card-shadow:
+    0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 2px 8px -1px rgba(0, 0, 0, 0.12);
 }
 
 :root[data-theme="dark"] {
-  --bg-primary: #0b0f19;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1f2937;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --color-brand: #38bdf8;
-  --color-brand-glow: rgba(56, 189, 248, 0.2);
-  --color-border: #1e293b;
+  --bg-primary: #000000;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #737373;
+  --color-brand: #ffffff; /* Monochrome White */
+  --color-brand-glow: rgba(255, 255, 255, 0.15);
+  --color-border: #262626;
   --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
@@ -38,8 +39,40 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family:
+    "Inter",
+    "Manrope",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Manrope", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+body,
+p,
+a,
+button,
+input,
+textarea,
+select,
+li,
+span {
+  font-family: "Inter", system-ui, sans-serif;
+  letter-spacing: 0.01em;
 }
 
 body {
@@ -50,34 +83,41 @@ body {
   flex-direction: column;
   overflow-x: hidden;
   line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 main {
   flex: 1;
 }
 
+/* Images, videos, logos and graphics keep their ORIGINAL colors.
+   Only the UI (text, buttons, backgrounds, borders) is black & white. */
+img,
+video,
+svg,
+canvas {
+  filter: none !important;
+}
+
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
 }
 
 /* ==========================================
    CANVAS & UTILITIES
    ========================================== */
-#particles-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.6;
-}
-
 /* Base Engineering Buttons */
 .btn {
   display: inline-flex;
@@ -94,7 +134,7 @@ main {
 
 .btn-primary {
   background-color: var(--color-brand);
-  color: #ffffff !important;
+  color: var(--bg-primary) !important;
   border: 1px solid transparent;
   box-shadow: 0 4px 12px var(--color-brand-glow);
 }
@@ -102,16 +142,6 @@ main {
 .btn-primary:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
-}
-
-.btn-secondary {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--color-border);
-}
-
-.btn-secondary:hover {
-  background-color: var(--bg-tertiary);
-  transform: translateY(-2px);
 }
 
 /* ==========================================
@@ -127,7 +157,9 @@ main {
   justify-content: center;
   align-items: center;
   gap: 16px;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease;
 }
 
 .loader-spinner {
@@ -147,5 +179,7 @@ main {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

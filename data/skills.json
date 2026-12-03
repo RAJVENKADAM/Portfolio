@@ -1,64 +1,55 @@
 {
-"programming": [
-{"name": "C"},
-{"name": "Java"}
-],
+  "programming": ["Java", "C"],
 
-"frontend": [
-{"name": "HTML"},
-{"name": "CSS"},
-{"name": "React.js"}
-],
+  "frontend": ["HTML5", "CSS3", "Responsive Web Design"],
 
-"backend": [
-{"name": "Node.js"},
-{"name": "Express.js"},
-{"name": "REST API Development"}
-],
+  "backend": ["Node.js", "Express.js", "REST API Development", "API Integration", "Authentication & Authorization"],
 
-"database": [
-{"name": "MongoDB"},
-{"name": "MySQL"},
-{"name": "Supabase"}
-],
+  "database": ["MongoDB", "MySQL", "Database Design", "CRUD Operations"],
 
-"ai_and_productivity": [
-{"name": "AI-Assisted Development"},
-{"name": "Prompt Engineering"},
-{"name": "AI Productivity Workflows"},
-{"name": "Product Validation"},
-{"name": "Case Study Analysis"}
-],
+  "computer science": [
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
+    "DBMS",
+    "Operating Systems",
+    "Computer Networks",
+    "Software Engineering"
+  ],
 
-"tools": [
-{"name": "Git"},
-{"name": "GitHub"},
-{"name": "VS Code"}
-],
+  "development tools": ["Git", "GitHub", "VS Code", "Postman", "Render"],
 
-"computer science": [
-{"name": "Data Structures"},
-{"name": "Object-Oriented Programming"},
-{"name": "DBMS"},
-{"name": "Operating Systems"},
-{"name": "Computer Networks"},
-{"name": "Software Engineering"}
-],
+  "software engineering": [
+    "Backend Engineering",
+    "Full-Stack Development",
+    "System Analysis",
+    "Software Testing",
+    "Debugging & Troubleshooting",
+    "Technical Documentation"
+  ],
 
-"product engineering": [
-{"name": "Product Development"},
-{"name": "Product Thinking"},
-{"name": "Problem Solving"},
-{"name": "System Analysis"},
-{"name": "Technical Documentation"}
-],
+  "product engineering": [
+    "Product Development",
+    "Product Thinking",
+    "Requirement Analysis",
+    "Problem Solving",
+    "System Design Fundamentals",
+    "Technical Decision-Making"
+  ],
 
-"leadership and communication": [
-{"name": "Technical Mentoring"},
-{"name": "Peer Learning Facilitation"},
-{"name": "Leadership"},
-{"name": "Public Speaking"},
-{"name": "Team Collaboration"},
-{"name": "Community Building"}
-]
+  "ai and productivity": [
+    "AI-Assisted Development",
+    "Prompt Engineering",
+    "AI Productivity Workflows",
+    "Technical Research",
+    "Case Study Analysis"
+  ],
+
+  "leadership and communication": [
+    "Technical Mentoring",
+    "Peer Learning Facilitation",
+    "Team Collaboration",
+    "Technical Communication",
+    "Leadership",
+    "Public Speaking"
+  ]
 }

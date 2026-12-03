@@ -8,7 +8,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 32px);
-  max-width: 1200px;
+  max-width: calc(100% - 32px);
   z-index: 1000;
   background-color: rgba(var(--bg-secondary), 0.75);
   backdrop-filter: blur(16px) saturate(180%);
@@ -54,43 +54,6 @@
   letter-spacing: 0.2px;
   font-size: 0.95rem;
   color: var(--text-primary);
-  white-space: nowrap;
-}
-
-/* =========================
-   Brand (Other pages variant)
-   ========================= */
-.logo-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  min-width: 120px;
-  justify-content: center;
-}
-
-.logo-text {
-  display: inline-flex;
-  align-items: baseline;
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.logo-dot {
-  color: var(--color-brand);
-}
-
-.logo-badge {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  background-color: rgba(var(--color-primary-rgb), 0.08);
-  border: 1px solid var(--color-border);
-  padding: 4px 10px;
-  border-radius: 999px;
   white-space: nowrap;
 }
 
@@ -175,10 +138,6 @@
 
   .menu-toggle {
     display: flex;
-  }
-
-  .nav-search-box {
-    display: none;
   }
 
   .nav-menu {

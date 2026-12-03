@@ -1,205 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  
-  <title>Rajvenkadam S | Product Engineer Aspirant Portfolio</title>
-  <meta name="description" content="Welcome to the portfolio of Rajvenkadam S, an Information Technology student, Full Stack Developer, Technology Mentor, and Founder of AMUX. Explore software projects and career roadmap.">
-  <meta name="keywords" content="Rajvenkadam, Rajvenkadam S, Rajvenkadam Portfolio, Rajvenkadam Developer, Rajvenkadam Product Engineer, Rajvenkadam Full Stack Developer, Rajvenkadam Technology Mentor, AMUX Founder, Product Engineer Portfolio">
-  <meta name="author" content="RAJVENKADAM S">
-  <meta name="robots" content="index, follow">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="./index.html">
-  <meta property="og:title" content="Rajvenkadam S | Product Engineer Aspirant Portfolio">
-  <meta property="og:description" content="Explore the portfolio of Rajvenkadam S: Full Stack developer, Technology Mentor, and founder of AMUX.">
-  <meta property="og:image" content="assets/port.png">
+    <title>Projects | Rajvenkadam S Software Developer Portfolio</title>
 
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="./index.html">
-  <meta property="twitter:title" content="Rajvenkadam S | Product Engineer Aspirant Portfolio">
-  <meta property="twitter:description" content="Explore the portfolio of Rajvenkadam S: Full Stack developer, Technology Mentor, and founder of AMUX.">
-  <meta property="twitter:image" content="assets/portfolio.png">
+    <meta
+      name="description"
+      content="Explore BTMS, CogniClash and VIBE IDE, software projects by Rajvenkadam S spanning transportation, adaptive learning and developer tooling."
+    />
+    <meta name="author" content="Rajvenkadam S" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rajvenkadam.github.io/Portfolio/projects.html" />
 
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/navbar.css">
-  <link rel="stylesheet" href="css/projects.css">
-  <link rel="stylesheet" href="css/footer.css">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rajvenkadam S Portfolio" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://rajvenkadam.github.io/Portfolio/projects.html" />
+    <meta property="og:title" content="Engineering Projects | Rajvenkadam S" />
+    <meta
+      property="og:description"
+      content="Explore BTMS, CogniClash and VIBE IDE, software projects by Rajvenkadam S spanning transportation, adaptive learning and developer tooling."
+    />
+    <meta property="og:image" content="https://rajvenkadam.github.io/Portfolio/assets/portfolio.png" />
+    <meta property="og:image:alt" content="Rajvenkadam S portfolio" />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/port.png">
-  <link rel="preconnect" href="https://unpkg.com">
-  <script src="https://unpkg.com/lucide@latest"></script>
-</head>
-<body>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://rajvenkadam.github.io/Portfolio/projects.html" />
+    <meta name="twitter:title" content="Engineering Projects | Rajvenkadam S" />
+    <meta
+      name="twitter:description"
+      content="Explore BTMS, CogniClash and VIBE IDE, software projects by Rajvenkadam S spanning transportation, adaptive learning and developer tooling."
+    />
+    <meta name="twitter:image" content="https://rajvenkadam.github.io/Portfolio/assets/portfolio.png" />
+    <meta name="twitter:image:alt" content="Rajvenkadam S portfolio" />
 
-  <!-- Loading Animation screen -->
-  <div id="loading-screen">
-    <div class="loader-spinner"></div>
-    <div class="loader-text">Loading Projects Catalog...</div>
-  </div>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/footer.css" />
 
-  <!-- Sticky Navbar -->
- <header class="header-nav" id="navbar">
-    <div class="container nav-container">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/port.png" />
 
-      <!-- Brand -->
-      <div class="nav-brand" aria-label="Brand">
-        <span class="nav-brand-text">RAJVENKADAM</span>
-      </div>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+  </head>
 
-      <!-- Page Links -->
-      <nav class="nav-menu" id="nav-menu">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="skills.html" class="nav-link">Skills</a>
-        <a href="projects.html" class="nav-link">Projects</a>
-        <a href="experience.html" class="nav-link">Experience</a>
-        <a href="leadership.html" class="nav-link">Leadership</a>
-        <a href="achievements.html" class="nav-link">Achievements</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <!-- Theme toggle selector -->
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Mode">
-          <i data-lucide="sunMoon" class="moon-icon"></i>
-        </button>
-
-        <!-- Mobile hamburger -->
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Drawer">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container" style="padding-bottom: 60px;">
-    <!-- Page Header -->
-    <div class="section-header reveal active" style="margin-top: 100px;">
-      <h1>Engineering Portfolio</h1>
-      <p>A compilation of software systems, web platforms, and hardware prototypes</p>
+  <body>
+    <!-- Loading Screen: Retained for compatibility with existing JavaScript -->
+    <div id="loading-screen" aria-label="Loading projects" role="status">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Loading Projects...</div>
     </div>
 
-    <!-- Filter Buttons Panel -->
-    <div class="projects-filter-bar reveal active">
-      <button class="filter-btn active" data-filter="all">All Specs</button>
-      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-      <button class="filter-btn" data-filter="frontend">Frontend</button>
-      <button class="filter-btn" data-filter="iot">IoT / Hardware</button>
-    </div>
-
-    <!-- Target Grid Container (hydrated dynamically) -->
-    <div class="projects-grid" id="projects-grid-container">
-      <!-- Generated by js/projects.js -->
-    </div>
-
-    <!-- Case Study details Modal Overlay -->
-    <div class="project-modal" id="case-study-modal">
-  <div class="modal-content-card">
-    <button class="modal-close-btn" id="close-modal" aria-label="Close case study modal">
-      <i data-lucide="x" style="width:18px; height:18px;"></i>
-    </button>
-
-    <div class="modal-scroll-frame">
-      <h2 class="modal-body-title" id="modal-title">Project Title</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; padding:0 24px;" id="modal-tech-list"></div>
-
-      <div class="modal-body-section">
-        <h4 class="modal-section-title">Case Summary & Specs</h4>
-        <p class="modal-section-body" id="modal-desc">Summary description text.</p>
-      </div>
-
-      <div class="modal-meta-grid">
-        <div class="modal-body-section">
-          <h4 class="modal-section-title">Core Features Built</h4>
-          <ul class="modal-section-body" id="modal-features-list" style="list-style:none; padding:0;"></ul>
+    <!-- Navigation -->
+    <header class="header-nav" id="navbar">
+      <div class="container nav-container">
+        <div class="nav-brand" aria-label="Rajvenkadam">
+          <span class="nav-brand-text">RAJVENKADAM</span>
         </div>
-        <div class="modal-body-section">
-          <h4 class="modal-section-title">Technical Challenges</h4>
-          <p class="modal-section-body" id="modal-challenge">Challenges encountered detail.</p>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+          <a href="./" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="projects.html" class="nav-link" aria-current="page"
+            >Projects</a
+          >
+          <a href="experience.html" class="nav-link">Experience</a>
+          <a href="leadership.html" class="nav-link">Leadership</a>
+          <a href="gallery.html" class="nav-link">Gallery</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            id="theme-toggle"
+            aria-label="Toggle light and dark mode"
+          >
+            <i data-lucide="sunMoon" class="moon-icon"></i>
+          </button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
+    </header>
 
-      <div class="modal-body-section" style="padding-bottom: 30px;">
-        <h4 class="modal-section-title">Engineering Learning Outcomes</h4>
-        <p class="modal-section-body" id="modal-learning">Learning outcomes summary.</p>
+    <main class="container projects-page">
+      <!-- Page Introduction -->
+      <section
+        class="projects-intro section-header reveal active"
+        aria-labelledby="projects-heading"
+      >
+        <div class="projects-intro-content">
+          <p class="projects-eyebrow">SELECTED ENGINEERING WORK</p>
+
+          <h1 id="projects-heading">Projects & Engineering Work</h1>
+
+          <p class="projects-intro-supporting">
+            Each project highlights its technical approach, implementation,
+            engineering challenges and key learning outcomes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Dynamically Generated Project Cards -->
+      <section
+        class="projects-grid"
+        id="projects-grid-container"
+        aria-label="Available projects"
+        aria-live="polite"
+      >
+        <!-- Project cards generated by js/projects.js -->
+      </section>
+
+      <!-- Project Case Study Modal -->
+      <div
+        class="project-modal"
+        id="case-study-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-hidden="true"
+      >
+        <div class="modal-content-card">
+          <div class="modal-header">
+            <div class="modal-heading-content">
+              <p class="modal-eyebrow">PROJECT CASE STUDY</p>
+              <h2 class="modal-body-title" id="modal-title">
+                <span id="modal-title-text">Project Title</span>
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              class="modal-close-btn"
+              id="close-modal"
+              aria-label="Close project details"
+            >
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <div class="modal-scroll-frame">
+            <!-- Technologies -->
+            <section class="modal-tech-section" aria-label="Technologies used">
+              <h3 class="modal-section-title">Technology Stack</h3>
+              <div class="modal-tech-list" id="modal-tech-list"></div>
+            </section>
+
+            <!-- Project Summary -->
+            <section class="modal-body-section">
+              <h3 class="modal-section-title">Project Overview</h3>
+              <p class="modal-section-body" id="modal-desc">
+                Project description.
+              </p>
+            </section>
+
+            <!-- Engineering Details -->
+            <div class="modal-meta-grid">
+              <section class="modal-body-section">
+                <h3 class="modal-section-title">Key Implementations</h3>
+                <ul
+                  class="modal-section-body modal-features-list"
+                  id="modal-features-list"
+                ></ul>
+              </section>
+
+              <section class="modal-body-section">
+                <h3 class="modal-section-title">Engineering Challenges</h3>
+                <p class="modal-section-body" id="modal-challenge">
+                  Engineering challenges and implementation details.
+                </p>
+              </section>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <section class="modal-body-section modal-learning-section">
+              <h3 class="modal-section-title">Technical Takeaways</h3>
+              <p class="modal-section-body" id="modal-learning">
+                Technical learning outcomes.
+              </p>
+            </section>
+          </div>
+        </div>
       </div>
-    </div>
+    </main>
 
-    <div class="modal-store-footer">
-      <a href="#" class="btn-store-get" id="modal-btn-get" target="_blank">Get</a>
-    </div>
-  </div>
-</div>
-  </main>
-
-<!-- Footers -->
+    <!-- Footer -->
     <footer class="footer-bar">
-    <div class="container footer-grid">
+      <div class="container footer-grid">
+        <div class="footer-left">
+          <div class="footer-brand">
+            <span class="footer-logo">
+              <span class="brand-first">RAJVENKADAM</span>
+            </span>
 
-      <!-- LEFT: Name + Tag + Quote + Live Views -->
-      <div class="footer-left">
-        <div class="footer-brand">
-          <span class="footer-logo">
-            <span class="brand-first">RAJVENKADAM</span>
-          </span>
+            <span class="footer-tagline">
+              Software Engineering Aspirant | Product Engineering Contributor at
+              AMUX
+            </span>
+          </div>
 
-          <span class="footer-tagline">Product Engineer aspirant | Technology Mentor</span>
-        </div>
+          <div class="footer-quote" aria-label="Footer quote">
+            <div id="footer-quote-box">--</div>
+          </div>
 
-        <div class="footer-quote" aria-label="Footer quote">
-          <div id="footer-quote-box">--</div>
-        </div>
-
-        <!-- Live visitor view count pulse badge -->
-        <div class="footer-analytics-badge" aria-label="Live view count">
-  <span class="footer-visits-label" style="margin-right: 6px;">Web views:</span>
-  <span id="footer-visitor-val">0</span>
-</div>
-      </div>
-
-      <!-- RIGHT: Quick Links + Contact (1 column each) -->
-      <div class="footer-right">
-        <div class="footer-col">
-          <div class="footer-col-title">Quick Links</div>
-          <div class="footer-links-col">
-            <a href="index.html" class="footer-link-item">Home</a>
-            <a href="about.html" class="footer-link-item">My Story</a>
-            <a href="skills.html" class="footer-link-item">Skills Cloud</a>
-            <a href="projects.html" class="footer-link-item">Projects Catalog</a>
-            <a href="achievements.html" class="footer-link-item">Achievements</a>
-            <a href="gallery.html" class="footer-link-item">Gallery</a>
+          <div class="footer-analytics-badge" aria-label="Website view count">
+            <span class="footer-visits-label">Web views:</span>
+            <span id="footer-visitor-val">0</span>
           </div>
         </div>
 
-        <div class="footer-col">
-          <div class="footer-col-title">Contact</div>
-          <div class="footer-links-col">
-            <a href="contact.html" class="footer-link-item">Inquiries</a>
-            <a href="mailto:rajvenkadam@gmail.com" class="footer-link-item">Email</a>
-            <a href="https://wa.me/919629798166" class="footer-link-item">WhatsApp</a>
-            <a href="https://www.linkedin.com/in/rajvenkadam-s-b977373b1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"  class="footer-link-item">LinkedIn</a>
+        <div class="footer-right">
+          <div class="footer-col">
+            <div class="footer-col-title">Quick Links</div>
+
+            <div class="footer-links-col">
+              <a href="./" class="footer-link-item">Home</a>
+              <a href="about.html" class="footer-link-item">About</a>
+              <a href="skills.html" class="footer-link-item">Skills</a>
+              <a href="projects.html" class="footer-link-item">Projects</a>
+              <a href="gallery.html" class="footer-link-item">Gallery</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Contact</div>
+
+            <div class="footer-links-col">
+              <a href="contact.html" class="footer-link-item">Contact Me</a>
+              <a href="mailto:rajvenkadam@gmail.com" class="footer-link-item"
+                >Email</a
+              >
+              <a href="https://wa.me/919629798166" class="footer-link-item"
+                >WhatsApp</a
+              >
+              <a
+                href="https://www.linkedin.com/in/rajvenkadam-s-b977373b1"
+                class="footer-link-item"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-    </div>
+      <div class="footer-bottom-copy">
+        &copy; 2026 Rajvenkadam S. All Rights Reserved.
+      </div>
+    </footer>
 
-    <div class="footer-bottom-copy">
-      &copy; 2026 Rajvenkadam S. Crafted with Product Engineering rigor. All Rights Reserved.
-    </div>
-  </footer>
-
-  <script src="js/theme.js"></script>
-  <script src="js/visitor.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/navbar.js"></script>
-  <script src="js/global.js"></script>
-  <script src="js/projects.js"></script>
-</body>
+    <!-- Existing Application Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/visitor.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/global.js"></script>
+    <script src="js/projects.js"></script>
+  </body>
 </html>

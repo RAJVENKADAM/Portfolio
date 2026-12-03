@@ -1,166 +1,191 @@
-/* js/projects.js - Dynamic project filter grids and case-study details hydrate */
+/* Render project cards and their case-study dialog. */
 
 (function () {
-  window.addEventListener('DOMContentLoaded', () => {
-    const gridContainer = document.getElementById('projects-grid-container');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const modal = document.getElementById('case-study-modal');
-    
-    if (!gridContainer) return;
+  window.addEventListener("DOMContentLoaded", () => {
+    const grid = document.getElementById("projects-grid-container");
+    const modal = document.getElementById("case-study-modal");
+    if (!grid) return;
 
-    let projectsData = [];
+    let projects = [];
+    let lastFocusedElement = null;
 
-    function renderGrid(filterValue = 'all') {
-      gridContainer.innerHTML = '';
-      
-      const filtered = filterValue === 'all' 
-        ? projectsData 
-        : projectsData.filter(p => p.category === filterValue);
+    function renderProjects() {
+      grid.replaceChildren();
 
-      filtered.forEach(p => {
-        const card = document.createElement('div');
-        card.className = 'project-card reveal active';
-        
-        let tagsHTML = '';
-        p.technologies.forEach(t => {
-          tagsHTML += `<span class="tech-tag-pill">${t}</span>`;
+      projects.forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "project-card reveal active";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-haspopup", "dialog");
+        card.setAttribute("aria-label", `Open ${project.title} case study`);
+
+        const title = document.createElement("h2");
+        title.className = "project-card-title";
+        title.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.className = "project-card-description";
+        description.textContent = project.description || "";
+
+        const tags = document.createElement("div");
+        tags.className = "project-tech-tags";
+        tags.setAttribute("aria-label", "Technologies used");
+
+        (project.technologies || []).forEach((technology) => {
+          const tag = document.createElement("span");
+          tag.className = "tech-tag-pill";
+          tag.textContent = technology;
+          tags.appendChild(tag);
         });
 
-        // HTML outputs structural updates to handle 1:1 image maps instead of standard icons
-        card.innerHTML = `
-          <div class="project-card-header">
-            <div class="project-image-frame">
-              <img src="${p.image || 'https://placehold.co/150x150'}" alt="${p.title}">
-            </div>
-            <div class="project-meta-info">
-              <h3 class="project-card-title">${p.title}</h3>
-              <span class="project-category-badge">${p.category}</span>
-            </div>
-          </div>
-          <p class="project-card-description">${p.tagline}</p>
-          
-          <div class="project-card-actions">
-            <button class="btn-card-action">View</button>
-          </div>
-        `;
-
-        card.addEventListener('click', () => openCaseStudy(p));
-        gridContainer.appendChild(card);
+        card.append(title, description, tags);
+        card.addEventListener("click", () => openCaseStudy(project));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openCaseStudy(project);
+          }
+        });
+        grid.appendChild(card);
       });
 
       if (window.lucide) window.lucide.createIcons();
     }
 
-    // Modal Details Deep Clean Hydration
+    function addProjectStructuredData() {
+      const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Software projects by Rajvenkadam S",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.description,
+            keywords: project.technologies,
+            creator: {
+              "@type": "Person",
+              "@id": "https://rajvenkadam.github.io/Portfolio/#person",
+              name: "Rajvenkadam S",
+            },
+          },
+        })),
+      };
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+      document.head.appendChild(script);
+    }
+
+    function closeCaseStudy() {
+      if (!modal) return;
+
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+
+      if (lastFocusedElement instanceof HTMLElement) {
+        lastFocusedElement.focus();
+      }
+    }
+
     function openCaseStudy(project) {
       if (!modal) return;
-      
-      const mTitle = document.getElementById('modal-title');
-      const mDesc = document.getElementById('modal-desc');
-      const mChallenge = document.getElementById('modal-challenge');
-      const mLearning = document.getElementById('modal-learning');
-      const mFeatures = document.getElementById('modal-features-list');
-      const mTech = document.getElementById('modal-tech-list');
-      const mGetBtn = document.getElementById('modal-btn-get');
-      const mCounter = document.getElementById('modal-download-counter');
 
-      if (mFeatures) mFeatures.innerHTML = '';
-      if (mTech) mTech.innerHTML = '';
+      const title = document.getElementById("modal-title-text");
+      const description = document.getElementById("modal-desc");
+      const challenge = document.getElementById("modal-challenge");
+      const learning = document.getElementById("modal-learning");
+      const features = document.getElementById("modal-features-list");
+      const technologies = document.getElementById("modal-tech-list");
 
-      if (mTitle) mTitle.textContent = project.title;
-      if (mDesc) mDesc.textContent = project.description;
-      if (mChallenge) mChallenge.textContent = project.challenges || "No distinct hardware constraints encountered.";
-      if (mLearning) mLearning.textContent = project.learning || "Enhanced design pattern structures and asynchronous handling loops.";
-      
-      // Resets dynamic base installations display metrics
-      if (mCounter) {
-        const standardBase = Math.floor(Math.random() * 200) + 150;
-        mCounter.textContent = standardBase;
-        mCounter.setAttribute('data-count', standardBase);
+      if (title) title.textContent = project.title;
+      if (description) description.textContent = project.description || "";
+      if (challenge) {
+        challenge.textContent =
+          project.challenges || "No distinct engineering challenges provided.";
+      }
+      if (learning) {
+        learning.textContent =
+          project.learning || "No technical takeaways provided.";
       }
 
-      if (mFeatures) {
-        const features = project.features || ["Comprehensive engineering workflow setup"];
-        features.forEach(f => {
-          const li = document.createElement('li');
-          li.className = 'modal-section-body';
-          li.style.cssText = 'display:flex; align-items:center; gap:8px; margin-bottom:6px;';
-          li.innerHTML = `<i data-lucide="check" style="width:14px; height:14px; color:var(--color-brand); flex-shrink:0;"></i> <span>${f}</span>`;
-          mFeatures.appendChild(li);
+      if (features) {
+        features.replaceChildren();
+        (project.features || []).forEach((feature) => {
+          const item = document.createElement("li");
+          item.className = "modal-section-body";
+
+          const featureIcon = document.createElement("i");
+          featureIcon.className = "modal-feature-icon";
+          featureIcon.setAttribute("data-lucide", "check");
+          featureIcon.setAttribute("aria-hidden", "true");
+
+          const featureText = document.createElement("span");
+          featureText.textContent = feature;
+          item.append(featureIcon, featureText);
+          features.appendChild(item);
         });
       }
 
-      if (mTech) {
-        project.technologies.forEach(t => {
-          const tag = document.createElement('span');
-          tag.className = 'tech-tag-pill';
-          tag.textContent = t;
-          mTech.appendChild(tag);
+      if (technologies) {
+        technologies.replaceChildren();
+        (project.technologies || []).forEach((technology) => {
+          const tag = document.createElement("span");
+          tag.className = "tech-tag-pill";
+          tag.textContent = technology;
+          technologies.appendChild(tag);
         });
       }
-
-      // Sets target redirection execution link
-      if (mGetBtn) mGetBtn.setAttribute('href', project.github || '#');
 
       if (window.lucide) window.lucide.createIcons();
-      
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden'; 
+
+      lastFocusedElement = document.activeElement;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("close-modal")?.focus();
     }
 
-    // Dynamic Download Counter Click Interceptor Tracking
-    const getButton = document.getElementById('modal-btn-get');
-    if (getButton) {
-      getButton.addEventListener('click', () => {
-        const counterNode = document.getElementById('modal-download-counter');
-        if (counterNode) {
-          let currentCount = parseInt(counterNode.getAttribute('data-count'), 10);
-          currentCount++;
-          counterNode.textContent = currentCount;
-          counterNode.setAttribute('data-count', currentCount);
-        }
-      });
-    }
+    document.getElementById("close-modal")?.addEventListener("click", closeCaseStudy);
 
-    // Close Modal Controls
-    const closeBtn = document.getElementById('close-modal');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        modal.classList.remove('open');
-        document.body.style.overflow = 'auto';
-      });
-    }
+    window.addEventListener("click", (event) => {
+      if (event.target === modal) closeCaseStudy();
+    });
 
-    window.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('open');
-        document.body.style.overflow = 'auto';
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal?.classList.contains("open")) {
+        closeCaseStudy();
       }
     });
 
-    // Wire Category filters
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filterVal = btn.getAttribute('data-filter');
-        renderGrid(filterVal);
-      });
-    });
-
-    // Fetch JSON database feeds
-    fetch('data/projects.json')
-      .then(response => {
-        if (!response.ok) throw new Error("Fallback execution called");
+    fetch("data/projects.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Projects request failed with status ${response.status}`);
+        }
         return response.json();
       })
-      .then(data => {
-        projectsData = data;
-        renderGrid('all');
+      .then((data) => {
+        if (!Array.isArray(data)) {
+          throw new Error("Project data must be an array.");
+        }
+
+        projects = data;
+        addProjectStructuredData();
+        renderProjects();
       })
-      .catch(() => {
-        projectsData = fallbackProjects;
-        renderGrid('all');
+      .catch((error) => {
+        console.error("Unable to load project data.", error);
+        const message = document.createElement("p");
+        message.className = "project-load-error";
+        message.setAttribute("role", "status");
+        message.textContent =
+          "Projects are temporarily unavailable. Please try again later.";
+        grid.replaceChildren(message);
       });
   });
 })();

@@ -14,85 +14,113 @@
         "title": "Workshop Facilitation Certificate",
         "description": "Received official recognition for facilitating a hands-on workshop on LLM Powered AI chatbot development, covering prompt engineering, fine-tuning techniques, and practical applications of large language models.",
         "category": "certificates",
-        "image": "assets/gallery/cert/sympo.jpg"
+        "image": "assets/gallery/cert/sympo.jpg",
+        "width": 1600,
+        "height": 900
       },
       {
         "title": "Technical Support Engineer Internship",
         "description": "Successfully completed a 1-month internship at Thulir Home Care Products, contributing to the company's digital transformation initiatives and modernizing operational processes through technology-driven solutions.",
         "category": "certificates",
-        "image": "assets/gallery/cert/intern.jpg"
+        "image": "assets/gallery/cert/intern.jpg",
+        "width": 1280,
+        "height": 720
       },
       {
         "title": "Hackathon Competitor certificate",
         "description": "Participated in the KPR -  Hack the Horizon 2025, where I collaborated with a team to develop an innovative solution addressing real-world challenges, demonstrating creativity, technical skills, and teamwork under competitive conditions.",
         "category": "certificates",
-        "image": "assets/gallery/cert/hackkpr.jpg"
+        "image": "assets/gallery/cert/hackkpr.jpg",
+        "width": 1280,
+        "height": 720
       },
       {
         "title": "NPTEL Certificate",
         "description": "Completed the NPTEL course on 'Introduction To Industry 4.0 And Industrial Internet Of Things', gaining comprehensive knowledge of the principles, technologies, and applications of Industry 4.0 and IIoT in modern industrial settings.",
         "category": "certificates",
-        "image": "assets/gallery/cert/nptel.jpg"
+        "image": "assets/gallery/cert/nptel.jpg",
+        "width": 1079,
+        "height": 607
       },
       {
         "title": "Idea Presentation Certificate",
         "description": "Received recognition for presenting an innovative idea at the KIOT - Idea pitch 2025, showcasing creativity and potential for real-world innovational ideas.",
         "category": "certificates",
-        "image": "assets/gallery/cert/idea1.jpg"
+        "image": "assets/gallery/cert/idea1.jpg",
+        "width": 1246,
+        "height": 893
       },
       {
         "title": "Hackathon Competitor certificate",
         "description": "Participated in the DSCE -  Bugslayer'26, where I addressing real-world challenges, demonstrating creativity and teamwork under competitive conditions.",
         "category": "certificates",
-        "image": "assets/gallery/cert/hackdsce.jpg"
+        "image": "assets/gallery/cert/hackdsce.jpg",
+        "width": 1600,
+        "height": 900
       },
       {
         "title": "AR/VR course completion certificate",
         "description": "Completed the AR/VR course at KIOT, gaining hands-on experience in developing immersive virtual and augmented reality applications.",
         "category": "certificates",
-        "image": "assets/gallery/cert/arvr.jpg"
+        "image": "assets/gallery/cert/arvr.jpg",
+        "width": 1410,
+        "height": 794
       },
       {
         "title": "Trained 100+ Students",
         "description": "I trained 100+ students in the symposium's workshop that was conducted by my college. Where I conduct practical Hands-on session on developing LLM Powered AI Chat Bot.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/sympo.jpg"
+        "image": "assets/gallery/achieve/sympo.jpg",
+        "width": 1280,
+        "height": 720
       },
       {
-        "title": "Found AMUX",
-        "description": "Founded AMUX, a peer-peer learning platform to share my technical experience and to enhance collaborative networking with engineering peers.",
+        "title": "AMUX Product Engineering Contribution",
+        "description": "Contribute to product engineering at AMUX, working on software products and practical application development.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/amux.jpg"
+        "image": "assets/gallery/achieve/amux.jpg",
+        "width": 1600,
+        "height": 1600
       },
       {
         "title": "Technical Webinar",
-        "description": "As a Founder of AMUX, I give technical webinar to the students who are willing in product development and at the end they developed their own basic web with integrated AI assistant.",
+        "description": "Contributed to a technical webinar for students interested in product development, with a hands-on session on building a basic web application with an integrated AI assistant.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/webinar1.jpg"
+        "image": "assets/gallery/achieve/webinar1.jpg",
+        "width": 1080,
+        "height": 608
       },
       {
         "title": "HCLTech Campus Ambassador",
         "description": "Around 8000 applications were received from students across India, and I was selected as the official HCLTech Campus Ambassador to represent the company on campus.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/hcl.jpg"
+        "image": "assets/gallery/achieve/hcl.jpg",
+        "width": 1080,
+        "height": 596
       },
       {
-        "title": "Executive Board Member",
-        "description": "I was selected as the Executive Board Member of my department, where I actively contributed to organizing events, symposiums, and initiatives that enhanced the academic and extracurricular experience for fellow students.",
+        "title": "Joint Secretary, TechTastic Club",
+        "description": "Serve as Joint Secretary of the TechTastic Club at Knowledge Institute of Technology, supporting student activities and event coordination.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/member.jpg"
+        "image": "assets/gallery/achieve/member.jpg",
+        "width": 1280,
+        "height": 575
       },
       {
         "title": "Book Publication",
         "description": "Published my first book, 'Agnikanavugal', inspired by Dr. A.P.J. Abdul Kalam's vision, sharing insights and lessons through metaphorical storytelling to inspire readers with the spirit of innovation and perseverance.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/publication.jpg"
+        "image": "assets/gallery/achieve/publication.jpg",
+        "width": 1280,
+        "height": 960
       },
       {
         "title": "IDEA Lab Ambassador",
         "description": "Served as the IDEA Lab Ambassador, promoting innovation and research initiatives within the laboratory.",
         "category": "achievements",
-        "image": "assets/gallery/achieve/idealab.jpg"
+        "image": "assets/gallery/achieve/idealab.jpg",
+        "width": 1599,
+        "height": 899
       },
     ];
 
@@ -104,8 +132,8 @@
       gridContainer.innerHTML = '';
 
       // If filter is 'all', load everything; otherwise, filter by matching category keys
-      const filteredItems = filterCategory === 'all' 
-        ? galleryItems 
+      const filteredItems = filterCategory === 'all'
+        ? galleryItems
         : galleryItems.filter(item => item.category === filterCategory);
 
       // Handle empty state situations safely
@@ -124,7 +152,7 @@
 
         card.innerHTML = `
           <div class="gallery-img-box">
-            <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='https://placehold.co/800x450/008299/ffffff?text=Image+Not+Found'">
+            <img src="${item.image}" alt="${item.title}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/800x450/008299/ffffff?text=Image+Not+Found'">
           </div>
           <div class="gallery-info-box">
             <h3 class="gallery-card-title">${item.title}</h3>
@@ -142,15 +170,18 @@
      */
     function openLightbox(item) {
       if (!lightbox) return;
-      
+
       const lbImg = document.getElementById('lightbox-img');
       const lbTitle = document.getElementById('lightbox-title');
       const lbDesc = document.getElementById('lightbox-desc');
 
-      if (lbImg) lbImg.setAttribute('src', item.image);
+      if (lbImg) {
+        lbImg.setAttribute('src', item.image);
+        lbImg.setAttribute('alt', item.title);
+      }
       if (lbTitle) lbTitle.textContent = item.title;
       if (lbDesc) lbDesc.textContent = item.description;
-      
+
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden'; // Prevents background body scrolling
     }
@@ -182,7 +213,7 @@
 
         tabButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        
+
         const selectedTab = btn.getAttribute('data-tab');
         renderGallery(selectedTab);
       });
@@ -190,7 +221,7 @@
 
     // Run layout hydration mapping with 'all' selection on load initialization
     renderGallery('all');
-    
+
     // Refresh Lucide Icons inside dynamic DOM outputs if available
     if (window.lucide) window.lucide.createIcons();
   });
