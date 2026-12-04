@@ -24,22 +24,6 @@ robots.txt    Search-crawler instructions
 sitemap.xml   Public page index for search crawlers
 ```
 
-## Run locally
-
-There is no build step or package installation. Serve the project root using a local static HTTP server, such as the VS Code Live Server extension, then open the local address it provides. The Skills and Projects pages fetch JSON files, so opening the HTML files directly with a `file://` URL will not load their content reliably.
-
-## Publish updates
-
-This workspace tracks `https://github.com/RAJVENKADAM/Portfolio.git` on the `main` branch. After editing the site, commit and push changes with:
-
-```powershell
-git add -A
-git commit -m "Describe the portfolio update"
-git push origin main
-```
-
-GitHub Pages must be enabled for the repository's `main` branch for pushed changes to update the public site.
-
 ## Shared behavior
 
 - Responsive navigation and light/dark theme selection
